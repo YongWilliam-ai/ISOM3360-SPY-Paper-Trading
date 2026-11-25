@@ -2,6 +2,14 @@
 
 **Research and simulated cash only.** No wallets, credentials, exchange order APIs, or real funds. This is a local-first browser platform, not a hosted continuous trading service. It separates the original reported v3 numbers from a new provisional cache test and timestamp-gated prospective experiments.
 
+## Public web backtest (click to open)
+
+[**Open the public Backtest Lab →**](https://isom3360-spy-backtest-lab.artisticheart4.chatgpt.site/)
+
+No Python installation is required. The initial view is a labelled synthetic demo. Click **Run historical CSV** and select `reference/v3_historical_snapshots.csv` (GitHub or the handoff ZIP) to reproduce the provisional price-only replay. You can also import `reference/cache_replay_report.json` for the exact Python result. Files are processed within your browser; the publicly hosted site does not bundle the group dataset. This is not a live RF or real trading service.
+
+Web source: [`public_web/`](./public_web) (static files only; Vercel configuration included). The repository remains private.
+
 ## Start the platform
 
 ```bash
