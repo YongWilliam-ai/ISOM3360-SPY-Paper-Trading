@@ -4,13 +4,13 @@
 
 ## Final project submission (30 November 2026)
 
-[**Final report and supplementary research materials**](https://github.com/YongWilliam-ai/ISOM3360-SPY-Paper-Trading/tree/main/submission_20261130): PDF, editable Word, Excel, clean and QA-only CSVs, v3/v4.1 notebooks, reported backtests, archived RF artifact, source and separate paper-trading snapshots. [Download the offline supplementary ZIP](./submission_20261130/ISOM3360_Supplementary_Materials.zip). The final v4.1 research model is the reported CV-selected L1; the paper trades are earlier-model pilots. See the submission README for limitations and reproduction status.
+[**Final report and supplementary research materials**](https://github.com/YongWilliam-ai/ISOM3360-SPY-Paper-Trading/tree/main/submission_20261130): PDF, editable Word, the final Group 25 appendix workbook, clean and QA-only CSVs, v3/v4.1 notebooks, reported backtests, archived RF artifact, source and separate paper-trading snapshots. [Download the offline supplementary ZIP](./submission_20261130/ISOM3360_Supplementary_Materials.zip). The final v4.1 research model is the reported CV-selected L1; the paper trades are earlier-model pilots. See the submission README for limitations and reproduction status.
 
-## Public web backtest (click to open)
+## Separate prototype interface (not part of the submitted backtests)
 
 [**Open the public Backtest Lab →**](https://isom3360-spy-backtest-lab.artisticheart4.chatgpt.site/)
 
-No Python installation is required. The initial view is a labelled synthetic demo. Click **Run historical CSV** and select `reference/v3_historical_snapshots.csv` (GitHub or the handoff ZIP) to reproduce the provisional price-only replay. You can also import `reference/cache_replay_report.json` for the exact Python result. Files are processed within your browser; the publicly hosted site does not bundle the group dataset. This is not a live RF or real trading service.
+This optional independent interface was not used to generate the Group 25 report's backtest figures. No Python installation is required. The initial view is a labelled synthetic demo. Click **Run historical CSV** and select `reference/v3_historical_snapshots.csv` (GitHub or the handoff ZIP) to reproduce the provisional price-only replay. You can also import `reference/cache_replay_report.json` for the exact Python result. Files are processed within your browser; the publicly hosted site does not bundle the group dataset. This is not a live RF or real trading service.
 
 Web source: [`public_web/`](./public_web) (static files only; Vercel configuration included).
 
