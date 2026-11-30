@@ -1,4 +1,4 @@
-07b4747a9312e98b6a95ad718144c57a60c5e4c4dca757942796272e6917ea52  README.md
+94b13176b5faf3e7eab17aaee4dc684b7cf6f09930fee5740a5c49926b29b029  README.md
   Source: Group submission documentation, 30 November 2026
 70cb1e2c754126ce5aea108b0e946ff035e9cace008b955ecc8230c3c2e4c967  data/canonical/v3_historical_snapshots.csv
   Source: ISOM3360_SPY_Polymarket_v4_1_Final_Bundle.zip :: paper_trading_data/v3_historical_snapshots.csv

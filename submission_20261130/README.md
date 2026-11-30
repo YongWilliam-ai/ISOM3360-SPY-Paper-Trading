@@ -1,33 +1,55 @@
-# ISOM3360 SPY / Polymarket — final supplementary materials
+# ISOM3360 Group 25 — SPY prediction markets
 
-Submission snapshot: 30 November 2026. Paper simulation only; no real funds or orders.
+**Forecasting SPY Closing Price Outcomes on Polymarket**
 
-## Read first
+HKUST · ISOM3360 Data Mining for Business Analytics · Fall 2026
 
-The report and the reconciled workbook distinguish four research versions and two paper-trading strategies. The v4.1 **reported training-CV-selected model is L1 Lasso**, while both live experiments are earlier-model pilots. The v4.1 reported L1 ROI (+43.82%) and Sharpe (5.87) must not be attributed to the live RF or auto ledger. The v4.1 notebook has no saved run outputs; complete point-in-time features were not provided. We preserve reported results rather than claiming independent reproduction.
+William Yong, Ricky Chung, Donald Leung and Carlin
 
-## File guide
+## Final submission
 
-| Directory | Contents |
+| Document | Description |
 | --- | --- |
-| `data/canonical` | 1,639-row clean historical cache; 1,318 valid YES prices; 385 contract test cohort at Aug 27 cutoff. |
-| `data/qa_only_DO_NOT_TRAIN` | Later 1,664-row cache with 25 duplicate IDs; supplied for audit, not training. |
-| `notebooks` | v3 research notebook (partial saved outputs) and v4.1 notebook (no saved outputs). |
-| `results` | Group25_Appendix.xlsx (primary companion workbook), original reconciled workbook and the two reported v4.1 HTML reports. |
-| `live` | No-early-exit RF snapshots (17, 28, 38 entries), auto early-exit snapshot (22 entries), state JSON, two paper trader scripts, model identification log excerpt and legacy RF artifact. |
-| `source_manifest_sha256.txt` | Exact byte checksums and origin of each source artifact. |
+| [Final report (PDF)](./ISOM3360_Final_Report.pdf) | Eight-page main report, references and appendices |
+| [Editable report (Word)](./ISOM3360_Final_Report.docx) | Times New Roman, academic layout |
+| [Group25_Appendix.xlsx](./results/Group25_Appendix.xlsx) | Model comparisons, tuning, backtests, paper-trade records and data-quality checks |
+| [Supplementary materials ZIP](./ISOM3360_Supplementary_Materials.zip) | Offline copy of supporting research files |
 
-The RF snapshots overlap: 17 ⊂ 28 ⊂ 38. The latest 38 RF entries include 18 closed with realized P&L $170.38; the separate 22 auto entries include 4 take-profit closures with realized P&L $10.86. Do not sum snapshots. Neither pilot tests the v4.1 L1 model. Open positions lack reliable marked NAV, so live portfolio MDD and Sharpe are unavailable. The RF artifact is archived evidence only: pickle deserialization can run code and must not be performed on untrusted files.
+## Research findings
 
-## Reproduction and limitations
+The project investigates whether financial predictors and statistical models can improve market-implied SPY settlement probabilities, and whether the resulting signals have economic value under simulated execution. We compare a market benchmark, option-pricing proxies and several data-mining methods. The research progresses from simple models through feature engineering, chronological validation and trading simulations.
 
-1. Start with `data/canonical/v3_historical_snapshots.csv` and the `Data_QA` worksheet. The published 27 August cutoff gives 933 training and 385 testing rows among valid quotes, with Polymarket equal-date Brier 0.06590571. The existing notebook's split-before-filter order on this cache gives a different test cohort of 198. A full v4.1 reproduction requires the original processed feature matrix, the actual quote/label availability timestamps, fold IDs, saved predictions and final parameters.
-2. Open `results/Group25_Appendix.xlsx` to inspect the V4 price-only replay, reported v4.1 leaderboard and reconciled live ledger. The v4.1 numbers are team-reported, not rerun from the incomplete cache.
-3. The V4 supplemental price-only results are documented in the workbook tabs `3_v4_Replay`, `3_v4_Trades` and `3_v4_Equity`. The corresponding Python replay implementation is available in the repository root.
-4. Do not execute legacy install scripts or load legacy serialized estimators without verification. Source code is provided for assessment; full live operation is outside the submission claims.
+| Final v4.1 reported comparison | CV Brier | Daily test Brier | Simulated ROI | Sharpe |
+| --- | ---: | ---: | ---: | ---: |
+| Polymarket | — | 0.06591 | — | — |
+| Logistic L1 (training-CV selection) | 0.06759 | 0.04925 | +43.82% | 5.87 |
+| Logistic L2 (test-best comparison) | 0.06763 | 0.04774 | +48.86% | 5.99 |
+| Random Forest | 0.07153 | 0.06249 | +12.35% | 2.25 |
 
-The offline supplementary ZIP contains the same indexed files, so course staff can assess the material without GitHub access. Original ZIP duplicates and obsolete draft reports are excluded; unique research evidence is preserved in its original format.
+Source: [original v4.1 results](./results/v4_1_Backtest_Report_ORIGINAL.html), [Group25 appendix, 4_v41_Results](./results/Group25_Appendix.xlsx). Historical trading results assume indicative prices, quarter-Kelly allocation and $0.01/share cost; they are hypothetical. The report's Appendix B contains the full 15-row comparison.
 
-## Group 25 appendix
+For the live paper pilots, the no-early-exit RF ledger records 38 entries, 18 closed and $170.38 realised P&L; the auto/early-exit ledger records 22 entries, four closed and $10.86 realised P&L. Relative to separate $10,000 starting NAVs, realised returns are 1.70% and 0.11%. These earlier-model pilots investigate implementation; they are distinct from the v4.1 L1 historical study and do not isolate the causal impact of early exits.
 
-`results/Group25_Appendix.xlsx` is the final companion workbook. Its numerical results and 3,743 formulas match the earlier reconciled workbook. The latter is kept for reference because it retains the notebook-file mapping and formatted historical timestamps. Both describe the same experiments and must not be combined as additional observations. The newly received intermediate 28-trade RF ledger corroborates its historical summary.
+## Research materials
+
+| Materials | Purpose |
+| --- | --- |
+| [Canonical market cache](./data/canonical/v3_historical_snapshots.csv) | 1,639 original historical rows; 1,318 valid prices |
+| [V3 notebook](./notebooks/ISOM3360_SPY_Polymarket_Quant_v3_PARTIAL_OUTPUTS.ipynb) | Earlier feature and model development |
+| [V4.1 notebook](./notebooks/ISOM3360_SPY_Polymarket_Quant_v4_1_REPORTED.ipynb) | Final research specifications and tuning grids |
+| [Original HTML comparison](./results/v4_1_Backtest_Report_ORIGINAL.html) | Reported final model performance |
+| [Latest RF ledger](./live/rf_snapshot_38/paper_trades_ledger.csv) | No-early-exit pilot |
+| [Auto ledger](./live/auto_snapshot_22/paper_trades_ledger.csv) | Early-exit pilot |
+| [Model identification log](./live/rf_snapshot_28/model_identification_log_excerpt.txt) | Cached RF model and training timestamp |
+| [Source manifest](./source_manifest_sha256.txt) | File origins and SHA-256 checksums |
+
+The `live` directory also retains both paper-trader sources, portfolio states and intermediate RF snapshots (17 and 28 entries), which overlap the 38-entry ledger. The archived RF model is provenance only; do not deserialize untrusted pickle files. The later duplicate-cache variant is kept in `data/qa_only_DO_NOT_TRAIN` solely for sample-construction comparison.
+
+## Reading and reproducing the results
+
+1. Start with the PDF and the companion workbook. `Version_Map` gives the four research stages; `Scorecard`, `2_v3_Backtest_CV`, `4_v41_Results` and `4_v41_Friction` give model and trading comparisons. The two `4_Live_*_Ledger` sheets preserve the latest raw paper records.
+2. `Data_QA` documents the original cache and reported 27 August test cutoff. The common benchmark on the 385-contract cohort gives equal-date Brier 0.06590571. The alternative split-before-filter order in the notebook yields 198 valid test observations on this cache. The final model figures are the original reported HTML results; complete feature inputs, selected v4.1 parameters and saved run outputs are not available for independent replication.
+3. `3_v4_Replay`, `3_v4_Trades` and `3_v4_Equity` document the separate price-only ridge-logistic experiment. It reconciles to $9,894.55 ending NAV and is not the full-feature model.
+4. Appendix C of the report discusses evaluation scope, including chronological validation, label availability, model/version matching, and the limits of indicative historical execution. Live marked-to-market Sharpe and drawdown cannot be estimated from the provided ledgers.
+
+All trading in this study uses simulated capital. No real-money execution or persistent alpha is established.
