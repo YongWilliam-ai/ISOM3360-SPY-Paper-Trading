@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ISOM3360 v4.1 Leakage-Free Backtest Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#f8fafc; color:#0f172a; margin:0; padding:28px; line-height:1.5; }
+  .wrap { max-width:1260px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:24px; }
+  .sub { color:#475569; margin-bottom:20px; font-size:14px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:22px; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:16px; }
+  .card .lbl { font-size:12px; color:#64748b; text-transform:uppercase; letter-spacing:0.04em; }
+  .card .val { font-size:22px; font-weight:700; margin-top:4px; }
+  .card .note { font-size:12px; color:#475569; margin-top:4px; }
+  .section { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:18px; margin-bottom:20px; overflow-x:auto; }
+  h2 { margin:0 0 12px; font-size:17px; color:#0f172a; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { padding:8px 10px; border-bottom:1px solid #e2e8f0; text-align:right; white-space:nowrap; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align:left; }
+  th { background:#f1f5f9; color:#334155; font-weight:600; }
+  .callout { background:#f0fdf4; border-left:4px solid #16a34a; padding:12px 16px; border-radius:6px; margin-bottom:18px; font-size:14px; }
+  .warn { background:#fffbeb; border-left:4px solid #d97706; padding:12px 16px; border-radius:6px; font-size:13px; color:#78350f; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ISOM3360 v4.1 — Leakage-Free & Nested-CV Research Backtest Report</h1>
+  <div class="sub">SPY Closing-Price Prediction Markets (Polymarket) | Train: 933 contracts (85 dates) | Untouched Test: 385 contracts (37 dates, cutoff 2026-08-27) | Zero-Leakage Strictly Prior Close + Nested L1 Pipeline</div>
+
+  <div class="callout">
+    <strong>Did we beat the benchmark?</strong> <strong>YES</strong> — Our primary benchmark is <strong>Polymarket's own YES market price</strong> (Equal-Date Daily Brier = <strong>0.06591</strong>). Our CV-locked primary model (<strong>Logistic Regression (L1 Lasso)</strong>) achieved Equal-Date Daily Brier = <strong>0.04925</strong> (<strong>+25.27%</strong> Brier Skill vs. Polymarket; 95% Date-Bootstrap CI [+0.0058, +0.0296]; Statistically significant (p < 0.05)), and generated <strong>+43.82%</strong> Quarter-Kelly ROI (Sharpe <strong>5.87</strong>, Max DD <strong>-9.75%</strong>) at 1% assumed friction.
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="lbl">CV-Locked Primary Model</div><div class="val">Logistic Regression (L1 Lasso)</div><div class="note">Selected strictly on 5-fold date-grouped CV</div></div>
+    <div class="card"><div class="lbl">Equal-Date Daily Brier</div><div class="val">0.04925</div><div class="note">Polymarket Benchmark: 0.06591 (+25.27% BSS)</div></div>
+    <div class="card"><div class="lbl">Research Backtest ROI</div><div class="val" style="color:#15803d;">+43.82%</div><div class="note">Sharpe 5.87 | Max DD -9.75% (1% fee, tau*=0.07)</div></div>
+    <div class="card"><div class="lbl">Zero-Leakage & Label Audit</div><div class="val" style="color:#15803d;">0 Violations</div><div class="note">Yahoo SPY Close agrees on 99.92% (1 diffs / 46 within $1)</div></div>
+  </div>
+
+  <div class="section">
+    <h2>1. Out-of-Sample Model Leaderboard, Overfitting Check & Risk-Adjusted Backtest (All Models)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th><th>Role</th><th>Train Brier</th><th>CV Brier</th><th>Test Daily Brier</th><th>Overfit Gap</th><th>Daily BSS vs PM</th><th>95% Date Boot CI</th><th>p-val</th><th>AUC</th><th>Trades</th><th>Win %</th><th>ROI %</th><th>Sharpe</th><th>Sortino</th><th>Max DD</th><th>PF</th>
+        </tr>
+      </thead>
+      <tbody><tr>
+            <td>Logistic Regression (L2 Ridge)</td>
+            <td><span style="padding:2px 7px;border-radius:999px;font-size:11px;color:#166534;background:#dcfce7;">Core ML</span></td>
+            <td>0.05802</td>
+            <td>0.06763</td>
+            <td><strong>0.04774</strong></td>
+            <td>-0.01028</td>
+            <td style="color:#15803d;font-weight:600;">+27.56%</td>
+            <td>[+0.0042, +0.0343]</td>
+            <td>0.006</td>
+            <td>0.9854</td>
+            <td>130</td>
+            <td>72.3%</td>
+            <td style="color:#15803d;font-weight:600;">+48.86%</td>
+            <td>5.99</td>
+            <td>9.43</td>
+            <td>-8.13%</td>
+            <td>2.08</td>
+        </tr><tr style="background:#f0fdf4;font-weight:600;">
+            <td>Logistic Regression (L1 Lasso)</td>
+            <td><span style="padding:2px 7px;border-radius:999px;font-size:11px;color:#475569;background:#f1f5f9;">Extension</span></td>
+            <td>0.05926</td>
+            <td>0.06759</td>
+            <td><strong>0.04925</strong></td>
+            <td>-0.01001</td>
+            <td style="color:#15803d;font-weight:600;">+25.27%</td>
+            <td>[+0.0058, +0.0296]</td>
+            <td>0.0015</td>
+            <td>0.9846</td>
+            <td>118</td>
+            <td>76.3%</td>
+            <td style="color:#15803d;font-weight:600;">+43.82%</td>
+            <td>5.87</td>
+            <td>7.08</td>
+            <td>-9.75%</td>
+            <td>2.09</td>
+        </tr><tr>
+            <td>Soft-Voting Ensemble</td>
+            <td><span style="padding:2px 7px;border-radius:999px;font-size:11px;color:#475569;background:#f1f5f9;">Extension</span></td>
+            <td>0.05425</td>
+            <td>0.06908</td>
+            <td><strong>0.05567</strong></td>
+            <td>0.00142</td>
+            <td style="color:#15803d;font-weight:600;">+15.53%</td>
+            <td>[-0.0004, +0.0228]</td>
+            <td>0.032</td>
+            <td>0.9816</td>
+            <td>114</td>
+            <td>66.7%</td>
+            <td style="color:#15803d;font-weight:600;">+29.87%</td>
+            <td>4.54</td>
+            <td>6.46</td>
+            <td>-9.84%</td>
+            <td>1.59</td>
+        </tr><tr>
+            <td>K-Nearest Neighbors</td>
+            <td><span style="padding:2px 7px;border-radius:999px;font-size:11px;color:#475569;background:#f1f5f9;">Extension</span></td>
+            <td>0.0</td>
+            <td>0.06966</td>
+            <td><strong>0.06008</strong></td>
+            <td>0.06008</td>
+            <td style="color:#15803d;font-weight:600;">+8.85%</td>
+            <td>[-0.0052, +0.0183]</td>
+            <td>0.161</td>
+            <td>0.9787</td>
+            <td>144</td>
+            <td>69.4%</td>
+            <td style="color:#b91c1c;font-weight:600;">-0.17%</td>
+            <td>0.17</td>
+            <td>0.26</td>
+            <td>-17.32%</td>
+            <td>1.00</td>
+        </tr><tr>
+            <td>Random Forest</td>
+            <td><span style="padding:2px 7px;border-radius:999px;font-size:11px;color:#166534;background:#dcfce7;">Core ML</span></td>
+            <td>0.05021</td>
+            <td>0.07153</td>
+            <td><strong>0.06249</strong></td>
+            <td>0.01228</td>
+            <td style="color:#15803d;font-weight:600;">+5.18%</td>
+            <td>[-0.0096, +0.0179]</td>
+            <td>0.317</td>
+            <td>0.9769</td>
+            <td>152</td>
+            <td>68.4%</td>
+            <td style="color:#15803d;font-weight:600;">+12.35%</td>
+            <td>2.25</td>
+            <td>2.85</td>
+            <td>-10.92%</td>
+            <td>1.25</td>
+        </tr><tr>
+            <td>Bagging Classifier</td>
+            <td><span style="padding:2px 7px;border-radius:999px;font-size:11px;color:#475569;background:#f1f5f9;">Extension</span></td>
+            <td>0.05562</td>
+            <td>0.07251</td>
+            <td><strong>0.06268</strong></td>
+            <td>0.00707</td>
+            <td style="color:#15803d;font-weight:600;">+4.89%</td>
+            <td>[-0.0115, +0.0184]</td>
+            <td>0.33</td>
+            <td>0.9756</td>
+            <td>146</td>
+            <td>68.5%</td>
+            <td style="color:#15803d;font-weight:600;">+13.75%</td>
+            <td>2.46</td>
+            <td>3.23</td>
+            <td>-11.03%</td>
+            <td>1.29</td>
+        </tr><tr>
+            <td>Decision Tree (Pruned)</td>
+            <td><span style="padding:2px 7px;border-radius:999px;font-size:11px;color:#475569;background:#f1f5f9;">Extension</span></td>
+            <td>0.05987</td>
+            <td>0.07838</td>
+            <td><strong>0.06304</strong></td>
+            <td>0.00317</td>
+            <td style="color:#15803d;font-weight:600;">+4.35%</td>
+            <td>[-0.0121, +0.0191]</td>
+            <td>0.353</td>
+            <td>0.9629</td>
+            <td>135</td>
+            <td>67.4%</td>
+            <td style="color:#15803d;font-weight:600;">+19.70%</td>
+            <td>3.39</td>
+            <td>5.01</td>
+            <td>-12.94%</td>
+            <td>1.43</td>
+        </tr><tr>
+            <td>Gradient Boosting</td>
+            <td><span style="padding:2px 7px;border-radius:999px;font-size:11px;color:#475569;background:#f1f5f9;">Extension</span></td>
+            <td>0.05839</td>
+            <td>0.07395</td>
+            <td><strong>0.06502</strong></td>
+            <td>0.00663</td>
+            <td style="color:#15803d;font-weight:600;">+1.35%</td>
+            <td>[-0.0116, +0.0151]</td>
+            <td>0.465</td>
+            <td>0.9766</td>
+            <td>108</td>
+            <td>50.0%</td>
+            <td style="color:#15803d;font-weight:600;">+8.20%</td>
+            <td>1.35</td>
+            <td>1.96</td>
+            <td>-12.86%</td>
+            <td>1.12</td>
+        </tr><tr style="background:#eff6ff;">
+            <td>Polymarket YES (Primary Benchmark)</td>
+            <td><span style="padding:2px 7px;border-radius:999px;font-size:11px;color:#1d4ed8;background:#dbeafe;">Benchmark</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td><strong>0.06591</strong></td>
+            <td>—</td>
+            <td style="color:#b91c1c;font-weight:600;">+0.00%</td>
+            <td>—</td>
+            <td>—</td>
+            <td>0.9746</td>
+            <td>0</td>
+            <td>0.0%</td>
+            <td style="color:#b91c1c;font-weight:600;">+0.00%</td>
+            <td>0.00</td>
+            <td>0.00</td>
+            <td>0.00%</td>
+            <td>0.00</td>
+        </tr><tr style="background:#eff6ff;">
+            <td>SPY Options VIX9D N(d2) (Options Benchmark)</td>
+            <td><span style="padding:2px 7px;border-radius:999px;font-size:11px;color:#1d4ed8;background:#dbeafe;">Benchmark</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td><strong>0.07180</strong></td>
+            <td>—</td>
+            <td style="color:#b91c1c;font-weight:600;">-8.94%</td>
+            <td>[-0.0244, +0.0128]</td>
+            <td>0.744</td>
+            <td>0.9700</td>
+            <td>167</td>
+            <td>68.9%</td>
+            <td style="color:#15803d;font-weight:600;">+4.23%</td>
+            <td>0.92</td>
+            <td>1.12</td>
+            <td>-16.70%</td>
+            <td>1.09</td>
+        </tr><tr>
+            <td>AdaBoost</td>
+            <td><span style="padding:2px 7px;border-radius:999px;font-size:11px;color:#475569;background:#f1f5f9;">Extension</span></td>
+            <td>0.07479</td>
+            <td>0.0801</td>
+            <td><strong>0.07563</strong></td>
+            <td>0.00084</td>
+            <td style="color:#b91c1c;font-weight:600;">-14.75%</td>
+            <td>[-0.0205, +0.0030]</td>
+            <td>0.9315</td>
+            <td>0.9747</td>
+            <td>253</td>
+            <td>16.6%</td>
+            <td style="color:#b91c1c;font-weight:600;">-53.97%</td>
+            <td>-5.70</td>
+            <td>-20.39</td>
+            <td>-54.22%</td>
+            <td>0.49</td>
+        </tr><tr style="background:#eff6ff;">
+            <td>Black-Scholes RV N(d2) (Benchmark)</td>
+            <td><span style="padding:2px 7px;border-radius:999px;font-size:11px;color:#1d4ed8;background:#dbeafe;">Benchmark</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td><strong>0.07763</strong></td>
+            <td>—</td>
+            <td style="color:#b91c1c;font-weight:600;">-17.79%</td>
+            <td>[-0.0340, +0.0094]</td>
+            <td>0.8625</td>
+            <td>0.9674</td>
+            <td>172</td>
+            <td>75.0%</td>
+            <td style="color:#15803d;font-weight:600;">+16.14%</td>
+            <td>3.95</td>
+            <td>5.67</td>
+            <td>-7.50%</td>
+            <td>1.45</td>
+        </tr><tr>
+            <td>Gaussian Naive Bayes</td>
+            <td><span style="padding:2px 7px;border-radius:999px;font-size:11px;color:#475569;background:#f1f5f9;">Extension</span></td>
+            <td>0.08027</td>
+            <td>0.08456</td>
+            <td><strong>0.08089</strong></td>
+            <td>0.00061</td>
+            <td style="color:#b91c1c;font-weight:600;">-22.73%</td>
+            <td>[-0.0403, +0.0075]</td>
+            <td>0.9005</td>
+            <td>0.9689</td>
+            <td>202</td>
+            <td>83.2%</td>
+            <td style="color:#15803d;font-weight:600;">+18.99%</td>
+            <td>5.06</td>
+            <td>7.40</td>
+            <td>-3.73%</td>
+            <td>1.56</td>
+        </tr><tr>
+            <td>Neural Network (MLP)</td>
+            <td><span style="padding:2px 7px;border-radius:999px;font-size:11px;color:#475569;background:#f1f5f9;">Extension</span></td>
+            <td>0.09933</td>
+            <td>0.19536</td>
+            <td><strong>0.09841</strong></td>
+            <td>-0.00092</td>
+            <td style="color:#b91c1c;font-weight:600;">-49.32%</td>
+            <td>[-0.0477, -0.0159]</td>
+            <td>1.0</td>
+            <td>0.9765</td>
+            <td>286</td>
+            <td>18.2%</td>
+            <td style="color:#b91c1c;font-weight:600;">-59.99%</td>
+            <td>-13.01</td>
+            <td>-25.97</td>
+            <td>-63.40%</td>
+            <td>0.38</td>
+        </tr><tr style="background:#eff6ff;">
+            <td>Historical YES Base Rate (Benchmark)</td>
+            <td><span style="padding:2px 7px;border-radius:999px;font-size:11px;color:#1d4ed8;background:#dbeafe;">Benchmark</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td><strong>0.24996</strong></td>
+            <td>—</td>
+            <td style="color:#b91c1c;font-weight:600;">-279.27%</td>
+            <td>[-0.2013, -0.1636]</td>
+            <td>1.0</td>
+            <td>0.5000</td>
+            <td>349</td>
+            <td>6.9%</td>
+            <td style="color:#b91c1c;font-weight:600;">-78.50%</td>
+            <td>-30.47</td>
+            <td>-117.84</td>
+            <td>-79.34%</td>
+            <td>0.13</td>
+        </tr></tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>2. Out-of-Sample Equity Curves ($10,000 Starting NAV, Quarter-Kelly 5% Daily Cap)</h2>
+    <svg viewBox="0 0 820 280" style="width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;">
+<text x="64" y="22" font-size="13" font-weight="700" fill="#0f172a">Out-of-Sample Equity Curves ($10,000 NAV, Quarter-Kelly 5% Cap, tau*=0.07, 1% Fee)</text>
+<line x1="64" y1="238.0" x2="796" y2="238.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="56" y="242.0" font-size="10" text-anchor="end" fill="#64748b">$9,012</text>
+<line x1="64" y1="187.0" x2="796" y2="187.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="56" y="191.0" font-size="10" text-anchor="end" fill="#64748b">$10,476</text>
+<line x1="64" y1="136.0" x2="796" y2="136.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="56" y="140.0" font-size="10" text-anchor="end" fill="#64748b">$11,941</text>
+<line x1="64" y1="85.0" x2="796" y2="85.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="56" y="89.0" font-size="10" text-anchor="end" fill="#64748b">$13,405</text>
+<line x1="64" y1="34.0" x2="796" y2="34.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="56" y="38.0" font-size="10" text-anchor="end" fill="#64748b">$14,870</text>
+<line x1="64" y1="203.6" x2="796" y2="203.6" stroke="#94a3b8" stroke-width="1.2"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.2" points="64.0,203.6 83.8,203.6 103.6,195.1 123.4,185.8 143.1,179.4 162.9,161.9 182.7,149.4 202.5,157.3 222.3,176.0 242.1,194.8 261.8,203.6 281.6,199.5 301.4,197.3 321.2,215.0 341.0,216.6 360.8,211.0 380.5,211.2 400.3,207.0 420.1,209.7 439.9,207.7 459.7,207.6 479.5,204.9 499.2,202.5 519.0,208.5 538.8,207.2 558.6,204.2 578.4,204.2 598.2,202.9 617.9,203.0 637.7,202.1 657.5,202.1 677.3,194.0 697.1,192.1 716.9,207.9 736.6,194.1 756.4,190.4 776.2,176.5 796.0,188.9"/>
+<rect x="64" y="262" width="10" height="10" rx="2" fill="#16a34a"/>
+<text x="78" y="271" font-size="10.5" fill="#334155">SPY Options VIX9D N(d2)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="64.0,203.6 83.8,203.3 103.6,199.5 123.4,183.6 143.1,173.7 162.9,155.9 182.7,140.7 202.5,146.1 222.3,130.5 242.1,151.5 261.8,161.8 281.6,157.4 301.4,154.6 321.2,174.5 341.0,176.5 360.8,171.3 380.5,168.5 400.3,167.2 420.1,169.6 439.9,166.3 459.7,165.8 479.5,171.5 499.2,167.5 519.0,171.5 538.8,172.7 558.6,170.1 578.4,165.7 598.2,166.8 617.9,165.7 637.7,163.9 657.5,163.9 677.3,158.8 697.1,156.5 716.9,176.3 736.6,161.2 756.4,158.8 776.2,146.5 796.0,160.6"/>
+<rect x="245.20000000000002" y="262" width="10" height="10" rx="2" fill="#2563eb"/>
+<text x="259.20000000000005" y="271" font-size="10.5" fill="#334155">Random Forest</text>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.2" points="64.0,203.6 83.8,221.0 103.6,211.1 123.4,196.5 143.1,184.9 162.9,167.6 182.7,154.8 202.5,154.5 222.3,145.2 242.1,165.5 261.8,184.9 281.6,180.7 301.4,175.3 321.2,175.3 341.0,175.2 360.8,169.3 380.5,165.9 400.3,170.5 420.1,170.9 439.9,167.3 459.7,162.8 479.5,182.2 499.2,170.9 519.0,179.0 538.8,172.7 558.6,164.9 578.4,156.8 598.2,159.1 617.9,158.1 637.7,141.3 657.5,141.3 677.3,128.0 697.1,117.6 716.9,117.7 736.6,108.5 756.4,96.7 776.2,83.4 796.0,51.0"/>
+<rect x="362.40000000000003" y="262" width="10" height="10" rx="2" fill="#ea580c"/>
+<text x="376.40000000000003" y="271" font-size="10.5" fill="#334155">Logistic Regression (L1 Lasso)</text>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.2" points="64.0,203.6 83.8,221.0 103.6,214.0 123.4,200.7 143.1,190.8 162.9,173.7 182.7,160.2 202.5,163.4 222.3,155.3 242.1,175.1 261.8,193.9 281.6,189.2 301.4,182.5 321.2,192.2 341.0,194.3 360.8,185.1 380.5,178.7 400.3,178.1 420.1,180.2 439.9,176.0 459.7,174.5 479.5,181.5 499.2,173.2 519.0,182.5 538.8,176.2 558.6,168.5 578.4,161.0 598.2,157.8 617.9,157.4 637.7,150.6 657.5,150.6 677.3,142.8 697.1,136.6 716.9,151.3 736.6,135.2 756.4,130.5 776.2,108.8 796.0,99.6"/>
+<rect x="588.4000000000001" y="262" width="10" height="10" rx="2" fill="#7c3aed"/>
+<text x="602.4000000000001" y="271" font-size="10.5" fill="#334155">Soft-Voting Ensemble</text>
+</svg>
+  </div>
+
+  <div class="section">
+    <h2>3. Execution Friction Sensitivity (Indicative Historical Prices + 0% to 3% Fee/Spread Buffer)</h2>
+    <table>
+      <thead><tr><th>Model</th><th>0% Fee</th><th>1% Fee (Base)</th><th>2% Fee</th><th>3% Fee</th></tr></thead>
+      <tbody><tr><td>Logistic Regression (L1 Lasso)</td><td>+48.29% (Sh 6.22)</td><td>+43.82% (Sh 5.87)</td><td>+39.73% (Sh 5.51)</td><td>+36.02% (Sh 5.17)</td></tr>
+<tr><td>Random Forest</td><td>+15.83% (Sh 2.75)</td><td>+12.35% (Sh 2.25)</td><td>+9.70% (Sh 1.87)</td><td>+7.33% (Sh 1.49)</td></tr>
+<tr><td>Soft-Voting Ensemble</td><td>+33.29% (Sh 4.83)</td><td>+29.87% (Sh 4.54)</td><td>+26.79% (Sh 4.24)</td><td>+23.99% (Sh 3.94)</td></tr>
+<tr><td>SPY Options VIX9D N(d2)</td><td>+6.62% (Sh 1.30)</td><td>+4.23% (Sh 0.92)</td><td>+2.22% (Sh 0.59)</td><td>+0.20% (Sh 0.21)</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>4. Automated Zero-Leakage Timestamp Audit (Strict <code>close_ts &lt; prediction_timestamp</code>)</h2>
+    <table>
+      <thead><tr><th>Market Data Source</th><th>Rows Checked</th><th>Violations (close &ge; quote)</th><th>Audit Status</th></tr></thead>
+      <tbody><tr><td>SPY/RV</td><td>1318</td><td>0</td><td style='color:#15803d;font-weight:700;'>PASS</td></tr>
+<tr><td>^VIX</td><td>1318</td><td>0</td><td style='color:#15803d;font-weight:700;'>PASS</td></tr>
+<tr><td>^VIX9D</td><td>1318</td><td>0</td><td style='color:#15803d;font-weight:700;'>PASS</td></tr>
+<tr><td>^VIX3M</td><td>1318</td><td>0</td><td style='color:#15803d;font-weight:700;'>PASS</td></tr>
+<tr><td>^SKEW</td><td>1318</td><td>0</td><td style='color:#15803d;font-weight:700;'>PASS</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="warn">
+    <strong>Methodological Disclosure:</strong> Historical Polymarket CLOB prices are <em>indicative</em> midpoint/last-trade observations rather than executable L2 order-book snapshots with depth. With 37 independent test settlement dates, annualized Sharpe ratios overstate live trading expectations. Live order-book execution realism is tracked separately via <code>spy_polymarket_paper_trader.py</code>.
+  </div>
+</div>
+</body>
+</html>

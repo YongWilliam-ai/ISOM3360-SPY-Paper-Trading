@@ -1,0 +1,1 @@
+Loaded cached v3 Random Forest model (1318 contracts / 122 dates, trained 2026-11-24 09:56 UTC).
