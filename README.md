@@ -4,7 +4,7 @@
 
 ## Final project submission (30 November 2026)
 
-[**Final report and supplementary research materials**](./submission_20261130/): PDF, editable Word, Excel, clean and QA-only CSVs, v3/v4.1 notebooks, reported backtests, archived RF artifact, source and separate paper-trading snapshots. [Download the offline supplementary ZIP](./submission_20261130/ISOM3360_Supplementary_Materials.zip). The final v4.1 research model is the reported CV-selected L1; the paper trades are earlier-model pilots. See the submission README for limitations and reproduction status.
+[**Final report and supplementary research materials**](https://github.com/YongWilliam-ai/ISOM3360-SPY-Paper-Trading/tree/main/submission_20261130): PDF, editable Word, Excel, clean and QA-only CSVs, v3/v4.1 notebooks, reported backtests, archived RF artifact, source and separate paper-trading snapshots. [Download the offline supplementary ZIP](./submission_20261130/ISOM3360_Supplementary_Materials.zip). The final v4.1 research model is the reported CV-selected L1; the paper trades are earlier-model pilots. See the submission README for limitations and reproduction status.
 
 ## Public web backtest (click to open)
 
@@ -85,6 +85,6 @@ python run_report.py --mode cache --csv reference/v3_historical_snapshots.csv --
 python run_report.py --mode demo --output my_synthetic_test.json
 ```
 
-The CI workflow runs tests on PRs; it does not continuously fetch markets or trade. No historical book or full feature-vintage dataset is included. The supplied raw cache is retained for reproducibility within this private course-project repo. Do not publish private group materials or historical portfolio ledgers publicly without permission.
+The CI workflow runs tests on PRs; it does not continuously fetch markets or trade. No historical book or full feature-vintage dataset is included. The canonical raw cache is retained for research reproducibility. The final submission folder contains the approved paper-only ledger snapshots and documented limitations. No real account, payment or credential data are included.
 
 API documentation: [Gamma market by slug](https://docs.polymarket.com/api-reference/markets/get-market-by-slug), [public order book](https://docs.polymarket.com/api-reference/market-data/get-order-book).
